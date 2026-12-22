@@ -33,6 +33,15 @@
     .btn-outline-custom { border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 11px 21px; font-weight: 600; }
     .btn-outline-custom:hover { border-color: var(--accent); color: var(--accent); }
     .hero { min-height: 90vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 125px 0 90px; }
+
+    @keyframes floatGlow { 0%,100% { transform: translate3d(0,0,0) scale(1); opacity:.75; } 50% { transform: translate3d(-24px,18px,0) scale(1.08); opacity:1; } }
+    @keyframes gradientShift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
+    @keyframes softPulse { 0%,100% { box-shadow:0 0 0 5px rgba(101,228,193,.12); } 50% { box-shadow:0 0 0 9px rgba(101,228,193,.025); } }
+    @keyframes heroFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+    .hero:before { animation:floatGlow 9s ease-in-out infinite; }
+    .gradient-text { background-size:220% 220%; animation:gradientShift 8s ease infinite; }
+    .live-dot { animation:softPulse 2.4s ease-in-out infinite; }
+    .hero-card { animation:heroFloat 6s ease-in-out infinite; }
     .hero:before { content:""; position:absolute; width:650px;height:650px;right:-170px;top:-140px;background:radial-gradient(circle,rgba(124,156,255,.17),transparent 67%);pointer-events:none; }
     .hero:after { content:""; position:absolute; width:480px;height:480px;left:-220px;bottom:-200px;background:radial-gradient(circle,rgba(101,228,193,.12),transparent 68%);pointer-events:none; }
     .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--accent); background:rgba(101,228,193,.08); border:1px solid rgba(101,228,193,.2); padding:7px 13px; border-radius:999px; font-size:.82rem; font-weight:700; letter-spacing:.04em; }
@@ -59,7 +68,7 @@
     .icon-box { width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:rgba(101,228,193,.1);color:var(--accent);font-size:1.35rem;margin-bottom:20px; }
     .skill-pill { display:inline-block;background:var(--surface-2);border:1px solid var(--line);color:#c9d5e8;padding:8px 13px;border-radius:10px;font-size:.88rem;margin:5px 5px 0 0; }
     .project-card { background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;height:100%;transition:.25s; }
-    .project-card:hover { transform:translateY(-5px);border-color:rgba(124,156,255,.45); }
+    .project-card:hover { transform:translateY(-7px) scale(1.01);border-color:rgba(124,156,255,.45);box-shadow:0 20px 45px rgba(0,0,0,.22); }
     .project-visual { min-height:180px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17253a,#101827);position:relative;overflow:hidden; }
     .project-visual:before { content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(101,228,193,.08);filter:blur(4px); }
     .project-visual i { font-size:4rem;color:var(--accent);position:relative; }
@@ -78,7 +87,7 @@
     .reveal { opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s; }
     .reveal.visible { opacity:1;transform:none; }
     @media(max-width:767px){.hero{min-height:auto;padding:115px 0 65px}.hero-stats{grid-template-columns:1fr 1fr 1fr}section{padding:75px 0}.hero-card{margin-top:35px}.navbar .btn-primary-custom{padding:8px 14px;font-size:.85rem}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -109,7 +118,7 @@
         <div class="d-flex flex-wrap gap-3 mt-4">
           <a class="btn btn-primary-custom" href="#projects">Explore my work <i class="bi bi-arrow-down-right ms-1"></i></a>
           <a class="btn btn-outline-custom" href="#contact"><i class="bi bi-envelope me-2"></i>Get in touch</a>
-          <a class="btn btn-outline-custom" href="Nazmul_Hossain_Resume.pdf" download><i class="bi bi-download me-2"></i>Download CV</a>
+          <a class="btn btn-outline-custom" href="Nazmul_Hossain_ATS_CV_withreferFinal.pdf" download><i class="bi bi-download me-2"></i>Download CV</a>
         </div>
         <div class="d-flex gap-3 mt-4 text-muted-custom">
           <a href="mailto:najmulh62@gmail.com" aria-label="Email" class="fs-5"><i class="bi bi-envelope"></i></a>
@@ -167,7 +176,7 @@
       <div class="col-lg-6 reveal"><div class="surface-card"><h5><i class="bi bi-code-slash text-success me-2"></i>Programming & frameworks</h5><div class="mt-3"><span class="skill-pill">PHP</span><span class="skill-pill">Object-Oriented PHP</span><span class="skill-pill">Laravel</span><span class="skill-pill">CodeIgniter</span><span class="skill-pill">MVC Architecture</span><span class="skill-pill">JavaScript</span><span class="skill-pill">jQuery</span><span class="skill-pill">React.js</span></div></div></div>
       <div class="col-lg-6 reveal"><div class="surface-card"><h5><i class="bi bi-window text-success me-2"></i>Frontend & UI</h5><div class="mt-3"><span class="skill-pill">HTML5</span><span class="skill-pill">CSS3</span><span class="skill-pill">Bootstrap 5</span><span class="skill-pill">Tailwind CSS</span><span class="skill-pill">Ant Design</span><span class="skill-pill">Responsive Design</span><span class="skill-pill">Dynamic Websites</span></div></div></div>
       <div class="col-lg-6 reveal"><div class="surface-card"><h5><i class="bi bi-database text-success me-2"></i>Database & version control</h5><div class="mt-3"><span class="skill-pill">MySQL</span><span class="skill-pill">MongoDB</span><span class="skill-pill">Database Design</span><span class="skill-pill">GitHub</span><span class="skill-pill">GitLab</span><span class="skill-pill">SVN</span></div></div></div>
-      <div class="col-lg-6 reveal"><div class="surface-card"><h5><i class="bi bi-lightning-charge text-success me-2"></i>Integrations & engineering</h5><div class="mt-3"><span class="skill-pill">bKash Payment Gateway</span><span class="skill-pill">SMS API</span><span class="skill-pill">Fingerprint Devices</span><span class="skill-pill">Testing & Debugging</span><span class="skill-pill">System Analysis</span><span class="skill-pill">WHM</span><span class="skill-pill">cPanel</span><span class="skill-pill">Server Management</span><span class="skill-pill">AI-assisted Coding</span><span class="skill-pill">ChatGPT</span><span class="skill-pill">Claude</span><span class="skill-pill">Gemini</span></div></div></div>
+      <div class="col-lg-6 reveal"><div class="surface-card"><h5><i class="bi bi-lightning-charge text-success me-2"></i>Integrations & engineering</h5><div class="mt-3"><span class="skill-pill">bKash Payment Gateway</span><span class="skill-pill">SMS API</span><span class="skill-pill">Fingerprint Devices</span><span class="skill-pill">Testing & Debugging</span><span class="skill-pill">System Analysis</span><span class="skill-pill">WHM</span><span class="skill-pill">cPanel</span><span class="skill-pill">Server Management</span><span class="skill-pill">CCNA</span><span class="skill-pill">Networking</span><span class="skill-pill">Routing</span><span class="skill-pill">Cyber Security</span><span class="skill-pill">Software Security</span><span class="skill-pill">Software Testing</span><span class="skill-pill">Postman</span><span class="skill-pill">Selenium</span><span class="skill-pill">Cypress</span><span class="skill-pill">Apache JMeter</span><span class="skill-pill">JIRA</span><span class="skill-pill">Data Analysis Using Power BI</span><span class="skill-pill">AI-assisted Coding</span><span class="skill-pill">ChatGPT</span><span class="skill-pill">Claude</span><span class="skill-pill">Gemini</span></div></div></div>
     </div>
   </div>
 </section>
